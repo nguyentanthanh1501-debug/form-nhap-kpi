@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Form nhập KPI thiết bị</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4ee;
+    --surface:#ffffff;
+    --surface-2:#f4f8f3;
+    --ink:#17251b;
+    --muted:#5b6d5f;
+    --line:#d5e2d4;
+    --green:#007a33;
+    --green-dark:#004d26;
+    --green-deep:#003a1d;
+    --green-soft:#e2f2e4;
+    --input-bg:#fff9d9;
+    --input-line:#e3d488;
+    --amber-bg:#fff4d6;
+    --amber-ink:#7a5200;
+    --amber-line:#e8c96a;
+    --red:#b3261e;
+    --red-bg:#fdecea;
+    --ok-bg:#e2f2e4;
+    --ok-ink:#005c28;
+    --shadow:0 10px 30px rgba(0,61,31,.10);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1710;
+      --surface:#16231a;
+      --surface-2:#1b2c20;
+      --ink:#edf5ee;
+      --muted:#a9bdaa;
+      --line:#2c4431;
+      --green:#2fbf71;
+      --green-dark:#0a5c2e;
+      --green-deep:#063d20;
+      --green-soft:#1d3a26;
+      --input-bg:#2a2a17;
+      --input-line:#6b642f;
+      --amber-bg:#38300f;
+      --amber-ink:#ffd97a;
+      --amber-line:#8a7524;
+      --red:#ff9d94;
+      --red-bg:#3d1a17;
+      --ok-bg:#173d24;
+      --ok-ink:#8fe3ae;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button,select,summary{min-height:44px}
+  input:not([type="radio"]){min-height:48px}
+  a{color:var(--green)}
+
+  /* ---------- Header ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 88% -20%, rgba(255,213,79,.35), transparent 42%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 2px, transparent 2px 26px),
+      linear-gradient(135deg,var(--green-deep),var(--green-dark) 62%,#00692e);
+    color:#fff;
+    padding:26px 20px 30px;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto}
+  .hero .kicker{
+    display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+    font-size:.8rem;font-weight:600;letter-spacing:.02em;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;
+  }
+  .hero h1{margin:14px 0 6px;font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.15;font-weight:800}
+  .hero p{margin:0;max-width:640px;color:rgba(255,255,255,.88);font-size:.98rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hero-actions a{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    padding:10px 16px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;
+  }
+  .hero-actions .solid{background:#ffd54f;color:#3d2e00}
+  .hero-actions .ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:20px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px;margin-bottom:20px;
+  }
+  .section-head{display:flex;gap:12px;align-items:center;margin:0 0 16px}
+  .section-head .num{
+    flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--green);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:.95rem;
+  }
+  .section-head h2{margin:0;font-size:1.08rem;font-weight:800}
+  .section-head p{margin:1px 0 0;color:var(--muted);font-size:.85rem}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+  label.lbl .req{color:var(--red)}
+  .hint{color:var(--muted);font-size:.82rem;margin-top:5px}
+  input[type="text"],input[type="url"],input[type="date"],select,textarea{
+    width:100%;padding:11px 13px;border-radius:10px;
+    border:1.5px solid var(--input-line);background:var(--input-bg);
+    font-size:1rem;outline:none;
+  }
+  textarea{min-height:76px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--red)}
+  input:disabled{opacity:.45}
+
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pills label{
+    flex:1 1 auto;min-height:48px;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--surface-2);font-weight:700;font-size:.93rem;line-height:1.3;
+    transition:border-color .15s,background .15s;
+  }
+  .pills label small{font-weight:500;color:var(--muted);font-size:.76rem}
+  .pills input{position:absolute;opacity:0;pointer-events:none}
+  .pills label:has(input:checked){border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+  .pills label:has(input:focus-visible){outline:3px solid var(--green-soft);outline-offset:2px}
+  .pills.invalid label{border-color:var(--red)}
+
+  .warnings{
+    display:none;border:1.5px solid var(--amber-line);background:var(--amber-bg);
+    color:var(--amber-ink);border-radius:12px;padding:13px 16px;margin-bottom:20px;
+  }
+  .warnings.show{display:block}
+  .warnings strong{display:block;margin-bottom:4px}
+  .warnings ul{margin:0;padding-left:20px}
+  .warnings li{margin:3px 0;font-size:.92rem}
+
+  /* ---------- Preview ---------- */
+  .preview{position:sticky;top:16px}
+  @media (max-width:900px){.preview{position:static}}
+  .preview-card{padding:0;overflow:hidden}
+  .preview-head{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:16px 20px}
+  .preview-head h2{margin:0;font-size:1.05rem;font-weight:800}
+  .preview-head p{margin:2px 0 0;font-size:.84rem;color:rgba(255,255,255,.87)}
+  .preview-rows{padding:8px 20px 14px}
+  .prow{
+    display:grid;grid-template-columns:30px 128px minmax(0,1fr);gap:10px;
+    padding:8px 0;border-bottom:1px dashed var(--line);align-items:baseline;
+  }
+  .prow:last-child{border-bottom:none}
+  .prow .col{
+    font-size:.72rem;font-weight:800;text-align:center;
+    background:var(--green-soft);color:var(--green-dark);
+    border-radius:6px;padding:2px 0;
+  }
+  @media (prefers-color-scheme: dark){.prow .col{color:var(--ok-ink)}}
+  .prow .name{color:var(--muted);font-size:.82rem;font-weight:600}
+  .prow .val{font-weight:600;font-size:.93rem;overflow-wrap:anywhere}
+  .prow .val.empty{color:var(--muted);font-weight:400}
+  @media (max-width:420px){.prow{grid-template-columns:26px 104px minmax(0,1fr)}}
+
+  .status{
+    display:none;border-radius:12px;padding:13px 16px;margin:0 20px 14px;
+    font-size:.93rem;font-weight:600;
+  }
+  .status.show{display:block}
+  .status.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .status.err{background:var(--red-bg);color:var(--red)}
+  .status.info{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .status a{font-weight:800}
+
+  .actions{padding:0 20px 20px;display:grid;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:12px 18px;border-radius:12px;cursor:pointer;
+    font-weight:800;font-size:.97rem;text-decoration:none;text-align:center;
+    border:1.5px solid transparent;
+  }
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:active{background:var(--green-dark)}
+  .btn-outline{background:var(--surface);border-color:var(--green);color:var(--green)}
+  @media (prefers-color-scheme: dark){.btn-outline{color:var(--ok-ink)}}
+  .btn-ghost{background:var(--surface-2);border-color:var(--line);color:var(--ink);font-weight:700}
+  .actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:420px){.actions .row2{grid-template-columns:1fr}}
+  .paste-help{padding:0 20px 18px;color:var(--muted);font-size:.86rem}
+  .paste-help ol{margin:6px 0 0;padding-left:20px}
+  .paste-help li{margin:2px 0}
+
+  /* ---------- Settings ---------- */
+  details.settings{padding:0;overflow:hidden}
+  details.settings summary{
+    cursor:pointer;list-style:none;padding:18px 20px;
+    font-weight:800;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  details.settings summary::-webkit-details-marker{display:none}
+  details.settings summary .chev{color:var(--green);font-size:1.2rem;transition:transform .2s}
+  details.settings[open ] summary .chev{transform:rotate(180deg)}
+  .settings-body{padding:0 20px 20px;border-top:1px solid var(--line)}
+  .settings-body ol{padding-left:22px;margin:12px 0}
+  .settings-body li{margin:6px 0}
+  .settings-body code{
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:1px 6px;border-radius:6px;font-size:.86em;overflow-wrap:anywhere;
+  }
+  pre.code{
+    background:#10241a;color:#d7f2dd;border-radius:12px;padding:16px;
+    white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem;line-height:1.55;margin:12px 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .settings-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .settings-actions .btn{min-height:46px;padding:10px 16px;font-size:.92rem}
+
+  .foot{color:var(--muted);font-size:.86rem;text-align:center;padding:4px 16px 8px}
+  .foot a{font-weight:700}
+
+  /* ---------- Mobile sticky bar ---------- */
+  .sticky-bar{display:none}
+  @media (max-width:900px){
+    .wrap{padding-bottom:110px}
+    .sticky-bar{
+      display:grid;grid-template-columns:1fr 1.25fr;gap:10px;
+      position:fixed;left:0;right:0;bottom:0;z-index:40;
+      background:var(--surface);border-top:1px solid var(--line);
+      padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      box-shadow:0 -6px 24px rgba(0,61,31,.14);
+    }
+    .sticky-bar .btn{min-height:52px}
+  }
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:50;
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--green-deep);color:#fff;font-weight:700;font-size:.92rem;
+    padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  @media (min-width:901px){.toast{bottom:28px}}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .toast,.pills label,details.settings summary .chev{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">WinCommerce · Hành chính Miền Nam · mPlaza Tầng 03 / 12 · Bàu Cát</span>
+    <h1>Nhập phát sinh KPI thiết bị</h1>
+    <p>Có việc sửa chữa, thay thế phát sinh thì điền vào đây. Form tự ghép đúng 12 cột của bảng KPI — lưu thẳng vào bảng, hoặc copy dòng để dán vào Sheet.</p>
+    <div class="hero-actions">
+      <a class="solid" href="https://docs.google.com/spreadsheets/d/1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY/edit?gid=373198404#gid=373198404" target="_blank" rel="noopener">Mở bảng KPI ↗</a>
+      <a class="ghost" href="#cai-dat">Cài đặt lưu tự động</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <div>
+      <form id="kpiForm" novalidate>
+        <section class="card">
+          <div class="section-head">
+            <span class="num">1</span>
+            <div><h2>Việc phát sinh</h2><p>Mỗi case chỉ ghi 1 phòng / khu vực</p></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="hangMuc">Hạng mục sửa chữa / thay thế <span class="req">*</span></label>
+            <input type="text" id="hangMuc" placeholder="VD: Thay bóng đèn LED, sửa tủ cá nhân, kiểm tra máy lọc nước…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="lbl" for="phong">Phòng / khu vực</label>
+            <input type="text" id="phong" list="phongList" placeholder="Chọn gợi ý hoặc gõ tự do" autocomplete="off">
+            <datalist id="phongList">
+              <option value="Phòng Họp Sài Gòn"></option>
+              <option value="Phòng Họp Đà Nẵng"></option>
+              <option value="Phòng Họp Hà Nội"></option>
+              <option value="Phòng Họp Tòa Thị Chính"></option>
+              <option value="Phòng Họp Đam Mê"></option>
+              <option value="Phòng Họp Nhiệt Huyết"></option>
+              <option value="Khu vực Kế toán"></option>
+              <option value="Khu vực MKT"></option>
+              <option value="Khu vực CMC"></option>
+              <option value="Khu vực lễ tân"></option>
+              <option value="Pantry"></option>
+              <option value="Hành lang"></option>
+              <option value="Kho HC"></option>
+              <option value="Khu máy lọc nước"></option>
+              <option value="Khu vực tủ cá nhân"></option>
+              <option value="Toàn văn phòng"></option>
+            </datalist>
+            <p class="hint">Form tự ghép thành “Hạng mục _ Phòng/khu vực” như trong bảng KPI.</p>
+          </div>
+          <div class="field">
+            <label class="lbl" for="nhom">Nhóm sự vụ <span class="req">*</span></label>
+            <select id="nhom">
+              <option value="">— Chọn nhóm sự vụ —</option>
+              <option>Ổ cắm điện</option>
+              <option>Máy lạnh</option>
+              <option>Bàn ghế / tủ</option>
+              <option>Đèn chiếu sáng</option>
+              <option>Cửa / rèm / thảm</option>
+              <option>WC / nước</option>
+              <option>Máy lọc nước</option>
+              <option>Kiểm kê CSVC</option>
+              <option>PCCC / EXIT</option>
+              <option>Tủ mát / tủ đông</option>
+              <option>Cải tạo văn phòng</option>
+              <option>Camera / UPS</option>
+              <option>Đăng ký PMF</option>
+              <option>Côn trùng</option>
+              <option>Sắp xếp / chuẩn bị</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <span class="num">2</span>
+            <div><h2>Địa điểm &amp; tình trạng</h2><p>Chỉ 3 văn phòng: Tầng 03, Tầng 12, Bàu Cát</p></div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblDiaDiem">Địa điểm <span class="req">*</span></span>
+            <div class="pills" id="diaDiemPills" role="radiogroup" aria-labelledby="lblDiaDiem">
+              <label><input type="radio" name="diaDiem" value="Văn phòng mPlaza Tầng 03"><small>Văn phòng mPlaza</small>Tầng 03</label>
+              <label><input type="radio" name="diaDiem" value="Văn phòng mPlaza Tầng 12"><small>Văn phòng mPlaza</small>Tầng 12</label>
+              <label><input type="radio" name="diaDiem" value="Văn phòng Bàu Cát"><small>Văn phòng</small>Bàu Cát</label>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <span class="lbl" id="lblTinhTrang">Tình trạng xử lí <span class="req">*</span></span>
+              <div class="pills" role="radiogroup" aria-labelledby="lblTinhTrang">
+                <label><input type="radio" name="tinhTrang" value="Kịp thời" checked>Kịp thời</label>
+                <label><input type="radio" name="tinhTrang" value="Đang xử lý">Đang xử lý</label>
+                <label><input type="radio" name="tinhTrang" value="Chưa tới ngày">Chưa tới ngày</label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="lblChiPhi">Phát sinh chi phí <span class="req">*</span></span>
+              <div class="pills" role="radiogroup" aria-labelledby="lblChiPhi">
+                <label><input type="radio" name="chiPhi" value="Không phát sinh" checked>Không phát sinh</label>
+                <label><input type="radio" name="chiPhi" value="Phát sinh Chi Phí">Phát sinh Chi Phí</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <span class="num">3</span>
+            <div><h2>Thời gian</h2><p>Tổng thời gian xử lí tự tính, trừ Thứ 7 / Chủ nhật</p></div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label class="lbl" for="ngayPhatSinh">Ngày phát sinh <span class="req">*</span></label>
+              <input type="date" id="ngayPhatSinh">
+            </div>
+            <div class="field">
+              <label class="lbl" for="ngayHoanThanh">Ngày hoàn thành</label>
+              <input type="date" id="ngayHoanThanh">
+              <p class="hint" id="hoanThanhHint">Bắt buộc khi tình trạng là “Kịp thời”.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <span class="num">4</span>
+            <div><h2>Nguyên nhân &amp; xử lí</h2><p>Viết ngắn gọn, form tự ghép vào một cột</p></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="nguyenNhan">Nguyên nhân</label>
+            <textarea id="nguyenNhan" placeholder="VD: Bóng đèn cháy, vôi bẩn cần kiểm tra rò nước, để kiểm tra định kỳ…"></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="hcXuLy">HC xử lý</label>
+            <textarea id="hcXuLy" placeholder="VD: HC thay bóng mới, vệ sinh xả nước, NCC kiểm tra thay lõi lọc…"></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="ghiChu">Người báo / ghi chú</label>
+            <input type="text" id="ghiChu" placeholder="Tên người báo (nếu có)" autocomplete="off">
+          </div>
+        </section>
+      </form>
+
+      <div class="warnings" id="warnings" role="alert">
+        <strong>⚠ Kiểm tra lại theo quy tắc KPI:</strong>
+        <ul id="warningList"></ul>
+      </div>
+    </div>
+
+    <aside class="preview">
+      <section class="card preview-card" aria-label="Xem trước dòng KPI">
+        <div class="preview-head">
+          <h2>Dòng sẽ ghi vào bảng KPI</h2>
+          <p>Đúng 12 cột A–L của tab “Tỷ lệ trang thiết bị được sửa chữa/thay thể kịp thời”</p>
+        </div>
+        <div class="preview-rows" id="previewRows"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnSave">Lưu vào bảng KPI</button>
+          <button type="button" class="btn btn-outline" id="btnCopy">Copy dòng để dán vào Sheet</button>
+          <div class="row2">
+            <a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY/edit?gid=373198404#gid=373198404" target="_blank" rel="noopener">Mở bảng KPI ↗</a>
+            <button type="button" class="btn btn-ghost" id="btnCsv">Tải CSV</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btnNew">Nhập case mới</button>
+        </div>
+        <div class="paste-help">
+          <strong>Cách dán tay (dùng được ngay):</strong>
+          <ol>
+            <li>Bấm “Copy dòng để dán vào Sheet”.</li>
+            <li>Mở bảng KPI, bấm vào ô đầu dòng trống cuối bảng (cột A).</li>
+            <li>Dán bằng Ctrl+V (điện thoại: nhấn giữ → Dán).</li>
+          </ol>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <details class="card settings" id="cai-dat">
+    <summary>Cài đặt lưu tự động vào bảng KPI (Apps Script) <span class="chev">▾</span></summary>
+    <div class="settings-body">
+      <p>Cài một lần để nút “Lưu vào bảng KPI” ghi thẳng dòng mới vào cuối bảng. Chưa cài thì dùng nút Copy ở trên, vẫn ghi được ngay.</p>
+      <div class="field">
+        <label class="lbl" for="scriptUrl">Link Web app (Apps Script)</label>
+        <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" inputmode="url">
+        <p class="hint">Link chỉ giữ trong phiên mở trang này — mở lại trang thì dán lại. Muốn gắn cố định vào form, gửi link Web app cho Beacon để gắn sẵn. Đừng chia sẻ link này công khai: ai có link cũng ghi thêm dòng vào bảng được.</p>
+      </div>
+      <div class="settings-actions">
+        <button type="button" class="btn btn-outline" id="btnTest">Kiểm tra kết nối</button>
+        <button type="button" class="btn btn-ghost" id="btnCopyCode">Copy mã Apps Script</button>
+      </div>
+      <ol>
+        <li>Mở <a href="https://docs.google.com/spreadsheets/d/1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY/edit?gid=373198404#gid=373198404" target="_blank" rel="noopener">bảng KPI</a> → menu <strong>Tiện ích mở rộng → Apps Script</strong>, xóa mã mẫu rồi dán mã ở dưới vào.</li>
+        <li>Bấm <strong>Triển khai → Triển khai mới</strong> → chọn loại <strong>Ứng dụng web</strong>.</li>
+        <li>Đặt <strong>Thực thi với tư cách: Tôi</strong> và <strong>Người có quyền truy cập: Bất kỳ ai</strong> → Triển khai, cấp quyền khi được hỏi.</li>
+        <li>Copy <strong>URL ứng dụng web</strong> (kết thúc bằng <code>/exec</code>) dán vào ô phía trên, bấm “Kiểm tra kết nối”.</li>
+      </ol>
+      <pre class="code" id="scriptCode">const SHEET_ID = '1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY';
+const TAB = 'Tỷ lệ trang thiết bị được sửa chữa/thay thể kịp thời';
+
+function doGet() {
+  return json_({ ok: true, message: 'Form KPI sẵn sàng' });
+}
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (data.action !== 'addKpi') throw new Error('Sai action');
+    const row = data.row;
+    if (!row || row.length !== 12) throw new Error('Dòng phải đủ 12 cột');
+
+    const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB);
+    if (!sh) throw new Error('Không tìm thấy tab KPI');
+
+    // Tìm dòng dữ liệu cuối theo cột B (dữ liệu từ dòng 9)
+    let last = 8;
+    const colB = sh.getRange('B9:B').getValues();
+    for (let i = colB.length - 1; i &gt;= 0; i--) {
+      if (String(colB[i][0]).trim() !== '') { last = 9 + i; break; }
+    }
+    const next = last + 1;
+    const prevStt = Number(sh.getRange(last, 1).getValue());
+    const stt = (isNaN(prevStt) || prevStt &lt; 1) ? next - 8 : prevStt + 1;
+    row[0] = stt;
+
+    // Ghi ngày dạng ngày thật để công thức KPI đếm đúng
+    if (data.raw &amp;&amp; data.raw.ngayPhatSinhISO) row[7] = parseDate_(data.raw.ngayPhatSinhISO);
+    row[8] = (data.raw &amp;&amp; data.raw.ngayHoanThanhISO) ? parseDate_(data.raw.ngayHoanThanhISO) : '';
+
+    sh.getRange(next, 1, 1, 12).setValues([row]);
+    sh.getRange(next, 8, 1, 2).setNumberFormat('dd/mm/yyyy');
+    return json_({ ok: true, stt: stt, row: next });
+  } catch (err) {
+    return json_({ ok: false, error: String(err &amp;&amp; err.message || err) });
+  }
+}
+
+function parseDate_(iso) {
+  const p = iso.split('-');
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+    </div>
+  </details>
+
+  <p class="foot">Bảng đích: <a href="https://docs.google.com/spreadsheets/d/1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY/edit?gid=373198404#gid=373198404" target="_blank" rel="noopener">KPI sửa chữa trang thiết bị — tab “Tỷ lệ trang thiết bị được sửa chữa/thay thể kịp thời”</a>. Thêm dòng mới ở cuối bảng là tổng KPI tự cập nhật.</p>
+</main>
+
+<div class="sticky-bar">
+  <button type="button" class="btn btn-outline" id="btnCopyMobile">Copy dòng</button>
+  <button type="button" class="btn btn-primary" id="btnSaveMobile">Lưu vào bảng KPI</button>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+(function () {
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1jOWVdxSxDIm_TUJlCUdgXurdg4H_sLvHmtHBlrVVEGY/edit?gid=373198404#gid=373198404';
+  var COLUMNS = [
+    'STT', 'Hạng mục sửa chữa/thay thế', 'Nhóm sự vụ', 'Địa điểm',
+    'Tình trạng xử lí', 'Tổng thời gian xử lí', 'Phát sinh chi phí sửa chữa',
+    'Thời gian phát sinh cần sửa chữa', 'Thời gian hoàn thành sửa chữa',
+    'Nguyên nhân/Xử lí', 'Ghi chú', 'Tháng (lọc)'
+  ];
+  var LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    hangMuc: $('hangMuc'), phong: $('phong'), nhom: $('nhom'),
+    ngayPhatSinh: $('ngayPhatSinh'), ngayHoanThanh: $('ngayHoanThanh'),
+    nguyenNhan: $('nguyenNhan'), hcXuLy: $('hcXuLy'), ghiChu: $('ghiChu'),
+    scriptUrl: $('scriptUrl'), status: $('status'), toast: $('toast'),
+    warnings: $('warnings'), warningList: $('warningList'),
+    previewRows: $('previewRows'), hoanThanhHint: $('hoanThanhHint')
+  };
+
+  function todayVN() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+    } catch (e) { /* fall through */ }
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function monthFilter(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return p[1] + '/' + p[0];
+  }
+  function workingDays(startIso, endIso) {
+    if (!startIso || !endIso) return '';
+    var s = startIso.split('-'), e = endIso.split('-');
+    var start = Date.UTC(+s[0], +s[1] - 1, +s[2]);
+    var end = Date.UTC(+e[0], +e[1] - 1, +e[2]);
+    if (end <= start) return '0 ngày';
+    var count = 0;
+    for (var t = start + 86400000; t <= end; t += 86400000) {
+      var dow = new Date(t).getUTCDay();
+      if (dow !== 0 && dow !== 6) count++;
+    }
+    return count + ' ngày';
+  }
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function clean(v) { return (v || '').replace(/\s+/g, ' ').trim(); }
+  function norm(v) {
+    return clean(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  }
+
+  function buildCase() {
+    var hangMuc = clean(els.hangMuc.value);
+    var phong = clean(els.phong.value);
+    var nhom = els.nhom.value;
+    var diaDiem = radio('diaDiem');
+    var tinhTrang = radio('tinhTrang');
+    var chiPhi = radio('chiPhi');
+    var ngayPhatSinh = els.ngayPhatSinh.value;
+    var ngayHoanThanh = tinhTrang === 'Kịp thời' ? els.ngayHoanThanh.value : '';
+    var nguyenNhan = clean(els.nguyenNhan.value);
+    var hcXuLy = clean(els.hcXuLy.value);
+    var ghiChu = clean(els.ghiChu.value);
+
+    var hangMucFull = hangMuc;
+    if (hangMuc && phong && norm(hangMuc).indexOf(norm(phong)) === -1) {
+      hangMucFull = hangMuc + ' _ ' + phong;
+    }
+    var nguyenNhanXuLy = '';
+    if (nguyenNhan && hcXuLy) nguyenNhanXuLy = 'Nguyên nhân: ' + nguyenNhan + ' HC xử lý: ' + hcXuLy;
+    else if (nguyenNhan) nguyenNhanXuLy = 'Nguyên nhân: ' + nguyenNhan;
+    else if (hcXuLy) nguyenNhanXuLy = 'HC xử lý: ' + hcXuLy;
+
+    var row = [
+      '', hangMucFull, nhom, diaDiem, tinhTrang,
+      workingDays(ngayPhatSinh, ngayHoanThanh), chiPhi,
+      fmtDate(ngayPhatSinh), fmtDate(ngayHoanThanh),
+      nguyenNhanXuLy, ghiChu, monthFilter(ngayPhatSinh)
+    ];
+    var raw = {
+      hangMuc: hangMuc, phong: phong, nhom: nhom, diaDiem: diaDiem,
+      tinhTrang: tinhTrang, chiPhi: chiPhi,
+      ngayPhatSinhISO: ngayPhatSinh, ngayHoanThanhISO: ngayHoanThanh,
+      nguyenNhan: nguyenNhan, hcXuLy: hcXuLy, ghiChu: ghiChu
+    };
+    return { row: row, raw: raw };
+  }
+
+  function ruleWarnings(c) {
+    var list = [];
+    var text = norm(c.raw.hangMuc + ' ' + c.raw.phong + ' ' + c.raw.nguyenNhan + ' ' + c.raw.hcXuLy);
+    var phongN = norm(c.raw.phong);
+    var diaDiem = c.raw.diaDiem;
+
+    if (phongN.indexOf('phong hop') !== -1 && /(^|\s)tu(\s|$)|tu ca nhan|tu ho so/.test(norm(c.raw.hangMuc))) {
+      list.push('Phòng họp không có tủ. Tủ/ghế nhân viên mới ghi ở khu vực phòng ban Tầng 12 (Kế toán/MKT/CMC), tủ khách ở khu vực lễ tân.');
+    }
+    if (/\btivi\b|\btv\b|hdmi|ket noi/.test(text)) {
+      list.push('HC không kiểm tra kết nối tivi/HDMI (việc IT). Nếu kiểm tra ổ cắm điện bị lỏng thì ghi hạng mục ổ cắm điện.');
+    }
+    if (/\bwc\b|lavabo|cong|bon cau|nha ve sinh/.test(text) && diaDiem.indexOf('mPlaza') !== -1) {
+      list.push('mPlaza không ghi case WC/lavabo/cống — hạng mục này chỉ ghi cho Văn phòng Bàu Cát.');
+    }
+    if (/pccc|binh chua chay|binh cuu hoa/.test(text) && diaDiem.indexOf('Tầng 03') !== -1) {
+      list.push('Kiểm tra bình PCCC chỉ có ở Tầng 12 và Bàu Cát (tách riêng từng văn phòng), không ghi Tầng 03.');
+    }
+    var khoaVanNang = text.indexOf('chia khoa van nang') !== -1 ||
+      (text.indexOf('tu ca nhan') !== -1 && /khong mo|mo tu|khoa/.test(text));
+    if (khoaVanNang && diaDiem && diaDiem.indexOf('Tầng 03') === -1) {
+      list.push('Hỗ trợ mở tủ cá nhân bằng chìa khóa vạn năng chỉ áp dụng Tầng 03.');
+    }
+    if (/[,;+]/.test(c.raw.phong) || phongN.indexOf(' va ') !== -1 ||
+        (phongN.match(/phong hop/g) || []).length > 1) {
+      list.push('Mỗi case chỉ ghi 1 phòng/khu vực — nhiều phòng thì tách thành nhiều case riêng.');
+    }
+    return list;
+  }
+
+  function renderPreview() {
+    var c = buildCase();
+    els.previewRows.innerHTML = '';
+    c.row.forEach(function (val, i) {
+      var div = document.createElement('div');
+      div.className = 'prow';
+      var col = document.createElement('span');
+      col.className = 'col'; col.textContent = LETTERS[i];
+      var name = document.createElement('span');
+      name.className = 'name'; name.textContent = COLUMNS[i];
+      var v = document.createElement('span');
+      v.className = 'val' + (val ? '' : ' empty');
+      v.textContent = val || (i === 0 ? '(tự tính khi lưu)' : '—');
+      div.appendChild(col); div.appendChild(name); div.appendChild(v);
+      els.previewRows.appendChild(div);
+    });
+
+    var warns = ruleWarnings(c);
+    els.warningList.innerHTML = '';
+    warns.forEach(function (w) {
+      var li = document.createElement('li');
+      li.textContent = w;
+      els.warningList.appendChild(li);
+    });
+    els.warnings.classList.toggle('show', warns.length > 0);
+    return c;
+  }
+
+  function setStatus(type, html) {
+    els.status.className = 'status show ' + type;
+    els.status.innerHTML = html;
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 3400);
+  }
+
+  function validate(c) {
+    var errors = [];
+    var firstEl = null;
+    function mark(el, bad) {
+      if (el) el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !firstEl) firstEl = el;
+    }
+    mark(els.hangMuc, !c.raw.hangMuc);
+    if (!c.raw.hangMuc) errors.push('chưa nhập Hạng mục');
+    mark(els.nhom, !c.raw.nhom);
+    if (!c.raw.nhom) errors.push('chưa chọn Nhóm sự vụ');
+    $('diaDiemPills').classList.toggle('invalid', !c.raw.diaDiem);
+    if (!c.raw.diaDiem) { errors.push('chưa chọn Địa điểm'); if (!firstEl) firstEl = $('diaDiemPills'); }
+    mark(els.ngayPhatSinh, !c.raw.ngayPhatSinhISO);
+    if (!c.raw.ngayPhatSinhISO) errors.push('chưa chọn Ngày phát sinh');
+    var needDone = c.raw.tinhTrang === 'Kịp thời';
+    mark(els.ngayHoanThanh, needDone && !c.raw.ngayHoanThanhISO);
+    if (needDone && !c.raw.ngayHoanThanhISO) errors.push('chưa chọn Ngày hoàn thành (bắt buộc khi Kịp thời)');
+    if (c.raw.ngayPhatSinhISO && c.raw.ngayHoanThanhISO &&
+        c.raw.ngayHoanThanhISO < c.raw.ngayPhatSinhISO) {
+      mark(els.ngayHoanThanh, true);
+      errors.push('Ngày hoàn thành đang trước Ngày phát sinh');
+    }
+    return { errors: errors, firstEl: firstEl };
+  }
+
+  function checkValid() {
+    var c = renderPreview();
+    var v = validate(c);
+    if (v.errors.length) {
+      setStatus('err', 'Còn thiếu: ' + v.errors.join('; ') + '.');
+      toast('Còn thiếu thông tin, anh kiểm tra lại nhé');
+      if (v.firstEl && v.firstEl.scrollIntoView) {
+        v.firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (v.firstEl.focus) setTimeout(function () { v.firstEl.focus({ preventScroll: true }); }, 350);
+      }
+      return null;
+    }
+    return c;
+  }
+
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  function doCopy() {
+    var c = checkValid();
+    if (!c) return;
+    var tsv = c.row.join('\t');
+    copyText(tsv).then(function (ok) {
+      if (ok) {
+        setStatus('ok', 'Đã copy 1 dòng KPI. Mở <a href="' + SHEET_URL + '" target="_blank" rel="noopener">bảng KPI</a>, bấm ô đầu dòng trống cuối bảng rồi dán Ctrl+V.');
+        toast('Đã copy dòng KPI — dán vào cuối bảng nhé anh');
+      } else {
+        setStatus('err', 'Trình duyệt không cho copy tự động. Anh bấm “Tải CSV” hoặc thử lại.');
+        toast('Copy chưa được, anh thử lại nhé');
+      }
+    });
+  }
+
+  function scriptUrl() { return clean(els.scriptUrl.value); }
+
+  function doSave() {
+    var c = checkValid();
+    if (!c) return;
+    var url = scriptUrl();
+    if (!url) {
+      setStatus('info', 'Chưa có link Apps Script nên chưa lưu tự động được. Anh bấm “Copy dòng để dán vào Sheet” để ghi ngay, hoặc mở mục “Cài đặt lưu tự động” ở cuối form để cài một lần.');
+      toast('Chưa cài lưu tự động — dùng nút Copy nhé anh');
+      var det = $('cai-dat');
+      det.open = true;
+      det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (url.indexOf('https://script.google.com/') !== 0) {
+      setStatus('err', 'Link Web app phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec. Anh kiểm tra lại trong mục Cài đặt.');
+      toast('Link Apps Script chưa đúng');
+      return;
+    }
+    var btns = [$('btnSave'), $('btnSaveMobile')];
+    btns.forEach(function (b) { b.disabled = true; b.textContent = 'Đang lưu…'; });
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'addKpi', row: c.row, raw: c.raw })
+    }).then(function (res) { return res.text(); }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (data && data.ok) {
+        setStatus('ok', 'Đã lưu vào bảng KPI' + (data.stt ? ' (STT ' + data.stt + ')' : '') +
+          '. <a href="' + SHEET_URL + '" target="_blank" rel="noopener">Mở bảng KPI</a> để xem, hoặc bấm “Nhập case mới”.');
+        toast('Đã lưu vào bảng KPI rồi anh');
+      } else {
+        var msg = data && data.error ? data.error : 'không đọc được phản hồi từ Apps Script';
+        setStatus('err', 'Lưu chưa được: ' + msg + '. Anh dùng nút “Copy dòng để dán vào Sheet” để ghi ngay.');
+        toast('Lưu tự động chưa được — dùng nút Copy nhé anh');
+      }
+    }).catch(function () {
+      setStatus('err', 'Không gọi được Apps Script (mạng hoặc link chưa đúng quyền “Bất kỳ ai”). Anh dùng nút “Copy dòng để dán vào Sheet” để ghi ngay.');
+      toast('Lưu tự động chưa được — dùng nút Copy nhé anh');
+    }).then(function () {
+      btns.forEach(function (b) { b.disabled = false; b.textContent = 'Lưu vào bảng KPI'; });
+    });
+  }
+
+  function doCsv() {
+    var c = checkValid();
+    if (!c) return;
+    function q(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+    var csv = '﻿' + COLUMNS.map(q).join(',') + '\r\n' + c.row.map(q).join(',') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kpi-thiet-bi-' + (c.raw.ngayPhatSinhISO || todayVN()) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    setStatus('ok', 'Đã tải file CSV của case này.');
+    toast('Đã tải CSV rồi anh');
+  }
+
+  function doNew() {
+    els.hangMuc.value = '';
+    els.phong.value = '';
+    els.nhom.value = '';
+    document.querySelectorAll('input[name="diaDiem"]').forEach(function (r) { r.checked = false; });
+    document.querySelector('input[name="tinhTrang"][value="Kịp thời"]').checked = true;
+    document.querySelector('input[name="chiPhi"][value="Không phát sinh"]').checked = true;
+    els.ngayPhatSinh.value = todayVN();
+    els.ngayHoanThanh.value = todayVN();
+    els.nguyenNhan.value = '';
+    els.hcXuLy.value = '';
+    els.ghiChu.value = '';
+    ['hangMuc', 'nhom', 'ngayPhatSinh', 'ngayHoanThanh'].forEach(function (id) {
+      els[id].setAttribute('aria-invalid', 'false');
+    });
+    $('diaDiemPills').classList.remove('invalid');
+    els.status.className = 'status';
+    els.status.innerHTML = '';
+    syncDoneDate();
+    renderPreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () { els.hangMuc.focus({ preventScroll: true }); }, 350);
+    toast('Form trống rồi, anh nhập case tiếp theo nhé');
+  }
+
+  function syncDoneDate() {
+    var kipThoi = radio('tinhTrang') === 'Kịp thời';
+    els.ngayHoanThanh.disabled = !kipThoi;
+    els.hoanThanhHint.textContent = kipThoi
+      ? 'Bắt buộc khi tình trạng là “Kịp thời”.'
+      : 'Chưa hoàn thành thì để trống trong bảng KPI.';
+    if (kipThoi && !els.ngayHoanThanh.value) els.ngayHoanThanh.value = els.ngayPhatSinh.value || todayVN();
+  }
+
+  $('btnSave').addEventListener('click', doSave);
+  $('btnSaveMobile').addEventListener('click', doSave);
+  $('btnCopy').addEventListener('click', doCopy);
+  $('btnCopyMobile').addEventListener('click', doCopy);
+  $('btnCsv').addEventListener('click', doCsv);
+  $('btnNew').addEventListener('click', doNew);
+
+  $('btnCopyCode').addEventListener('click', function () {
+    copyText($('scriptCode').textContent).then(function (ok) {
+      toast(ok ? 'Đã copy mã Apps Script' : 'Copy chưa được, anh thử lại nhé');
+    });
+  });
+
+  $('btnTest').addEventListener('click', function () {
+    var url = scriptUrl();
+    if (!url) { toast('Anh dán link Web app vào ô phía trên trước nhé'); els.scriptUrl.focus(); return; }
+    if (url.indexOf('https://script.google.com/') !== 0) { toast('Link phải bắt đầu bằng https://script.google.com/'); return; }
+    var btn = $('btnTest');
+    btn.disabled = true; btn.textContent = 'Đang kiểm tra…';
+    fetch(url, { method: 'GET' }).then(function (res) { return res.text(); }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (data && data.ok) {
+        setStatus('ok', 'Kết nối Apps Script tốt — nút “Lưu vào bảng KPI” dùng được rồi anh.');
+        toast('Kết nối tốt rồi anh');
+      } else {
+        setStatus('err', 'Link có phản hồi nhưng chưa đúng định dạng. Anh kiểm tra đã dán đúng mã và triển khai bản mới nhất chưa.');
+        toast('Kết nối chưa đúng, anh kiểm tra lại nhé');
+      }
+    }).catch(function () {
+      setStatus('err', 'Không gọi được link này. Anh kiểm tra quyền truy cập “Bất kỳ ai” và link kết thúc bằng /exec.');
+      toast('Không gọi được link, anh kiểm tra lại nhé');
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'Kiểm tra kết nối';
+    });
+  });
+
+  document.getElementById('kpiForm').addEventListener('input', function () { renderPreview(); });
+  document.getElementById('kpiForm').addEventListener('change', function () {
+    syncDoneDate();
+    renderPreview();
+  });
+
+  els.ngayPhatSinh.value = todayVN();
+  els.ngayHoanThanh.value = todayVN();
+  syncDoneDate();
+  renderPreview();
+})();
+</script>
+</body>
+</html>
